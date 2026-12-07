@@ -11,7 +11,7 @@ export default function ChristmasPresentsDetails() {
     
     return (
         <div className="gift-card">
-            {PRENDAS_NATAL[responsavel].map((prenda) => (prenda.id == id && 
+            {PRENDAS_NATAL[responsavel,id] ? PRENDAS_NATAL[responsavel].map((prenda) => (prenda.id == id && 
                 <div>
                     <h3>{prenda.title}</h3>
                     <p>Para: {prenda.destinatario}</p>
@@ -20,7 +20,7 @@ export default function ChristmasPresentsDetails() {
                     <p>Disponível em: {prenda.loja} </p>
                     <p> <Link to={prenda.link} >Ir à loja</Link></p>
                 </div>
-            ))}
+            )): <p>Não existe prenda de natal com esta informação. <Link to={"/prendas-de-natal"}>Voltar à Lista</Link></p>}
         </div>
     );
 }

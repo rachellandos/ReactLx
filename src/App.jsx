@@ -41,11 +41,11 @@ const routes = createBrowserRouter([
       { path: "/login", element: <Login /> },
       { path: "/first-component", element: <FirstComponent /> },
       { path: "/course-goal", element: <CourseGoal {...cGoalsData} /> },
-      { path: "/prendas-de-natal", element: <ChristmasPresents/> },
-      { path: "/prendas-de-natal/:responsavel/:id", element: <ChristmasPresentsDetails/> },
+      { path: "/prendas-de-natal", element: <ChristmasPresents /> },
+      { path: "/prendas-de-natal/:responsavel/:id", element: <ChristmasPresentsDetails /> },
       { path: "/card", element: <Card /> },
       { path: "/main-goal", element: <MainGoal {...cGoalsData} /> },
-      { path: "/shopping-list", element: <ShoppingList/> },
+      { path: "/shopping-list", element: <ShoppingList /> },
 
     ]
   }
