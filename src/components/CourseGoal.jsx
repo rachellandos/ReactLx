@@ -5,7 +5,7 @@ import { EXAMPLES } from "../data/coreConcepts";
 
 export default function CourseGoal({
     title = "Software Engineering",
-    description,
+    description, 
 }) {
     //HOOKS DO REACT: USESTATE
     const [myCourse, setMyCourse] = useState();
@@ -46,7 +46,9 @@ export default function CourseGoal({
                     <div>
                         <p>{EXAMPLES[myCourse].title}</p>
                         <p>{EXAMPLES[myCourse].description}</p>
-                        <p>{EXAMPLES[myCourse].code}</p>
+                            <pre className="code-example">
+                                <code>{EXAMPLES[myCourse].code}</code>
+                            </pre>
                     </div>
                 )}
             </div>

@@ -1,25 +1,170 @@
+/* =================================
+   COURSE GOAL - COZY DESIGN
+   ================================= */
+
+:root {
+    --cozy-bg: #f5f2eb;
+    --cozy-card: #ffffff;
+    --cozy-sage: #e5eae2;
+    --cozy-green: #78917c;
+    --cozy-dark: #354c3f;
+    --cozy-text: #454b45;
+    --cozy-muted: #858b82;
+    --cozy-border: #e4e6df;
+}
+
+/* MAIN SECTION */
+
 .course-goal {
-    background-color: #242424;
-    color: white;
-    padding: 30px;
+    background: var(--cozy-bg);
+    color: var(--cozy-text);
+    padding: 45px 30px;
     margin: 20px 0;
     text-align: center;
-    border-bottom: 3px solid violet;
+    border-radius: 20px;
+    border: 1px solid var(--cozy-border);
 }
+
+/* TITLE */
 
 .course-goal h2 {
-    font-size: 28px;
-    font-weight: bold;
-    color: white;
-    margin-bottom: 25px;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--cozy-dark);
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
 }
 
-.course-goal p {
+/* TITLE DECORATION */
+
+.course-goal h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background: var(--cozy-green);
+    border-radius: 10px;
+    margin: 15px auto 0;
+}
+
+/* DESCRIPTION */
+
+.course-goal>p {
     font-size: 18px;
-    color: white;
+    color: var(--cozy-muted);
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 20px auto 25px;
 }
 
+/* BUTTON MENU */
 
-.active-btn {
-    background-color: green;
+.course-goal menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+    margin: 25px 0 35px;
+}
+
+/* BUTTONS */
+
+.course-goal menu button {
+    background: var(--cozy-card);
+    color: var(--cozy-dark);
+    border: 1px solid var(--cozy-border);
+    border-radius: 12px;
+    padding: 12px 28px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 8px rgba(53, 76, 63, 0.05);
+}
+
+.course-goal menu button:hover {
+    background: var(--cozy-sage);
+    border-color: var(--cozy-green);
+    transform: translateY(-2px);
+}
+
+.code-example {
+    background: #f1f3ee;
+    color: #354c3f;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.7;
+    border: 1px solid #e4e6df;
+}
+
+/* ACTIVE BUTTON */
+
+.course-goal menu button.active-btn {
+    background: var(--cozy-dark);
+    color: white;
+    border-color: var(--cozy-dark);
+    box-shadow: 0 4px 12px rgba(53, 76, 63, 0.2);
+}
+
+.course-goal menu button.active-btn:hover {
+    background: var(--cozy-green);
+    border-color: var(--cozy-green);
+}
+
+/* CONTENT AREA */
+
+.course-goal>div {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* SELECT MESSAGE */
+
+.course-goal>div>p:first-child {
+    color: var(--cozy-muted);
+    font-size: 16px;
+    font-style: italic;
+}
+
+/* EXAMPLE CONTENT */
+
+.course-goal>div>div {
+    background: var(--cozy-card);
+    border: 1px solid var(--cozy-border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 20px;
+    box-shadow: 0 5px 18px rgba(53, 76, 63, 0.06);
+}
+
+.course-goal>div>div p {
+    color: var(--cozy-text);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .course-goal {
+        padding: 30px 18px;
+        margin: 12px 0;
+    }
+
+    .course-goal h2 {
+        font-size: 25px;
+    }
+
+    .course-goal menu button {
+        padding: 10px 20px;
+        font-size: 15px;
+    }
+
+    .course-goal>div>div {
+        padding: 18px;
+    }
 }
