@@ -5,11 +5,11 @@ import { Link, Outlet } from "react-router-dom";
 export default function FrontOffice() {
 
     return <>
-        <p><nav class="nav">
-            <Link class="nav-link" to={"/"}>Homepage</Link>
-            <Link class="nav-link" to="/login">Login</Link> <br />
-            <button class="nav-link" data-bs-toggle="menu" href="#" role="button" aria-expanded="false">Menu</button>
-            <div class="menu">
+        <nav className="nav">
+            <Link className="nav-link" to={"/"}>Homepage</Link>
+            <Link className="nav-link" to="/login">Login</Link> <br />
+            <button className="nav-link" data-bs-toggle="menu" href="#" role="button" aria-expanded="false">Menu</button>
+            <div className="menu">
                 <Link to="/card-box">CardBox</Link> <br />
                 <Link to="/card">Card</Link><br />
                 <Link to="/course-goal">Course Goals</Link> <br />
@@ -22,7 +22,7 @@ export default function FrontOffice() {
                 <Link to="/courses">Cursos</Link> <br />
                 <Link to="/prendas-de-natal">Prendas de Natal</Link>
             </div>
-        </nav></p>
+        </nav>
         <Outlet />
         <p>Rodapé</p>
     </>
