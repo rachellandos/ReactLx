@@ -1,7 +1,6 @@
 import { useParams } from "react-router-dom"
 import { PRENDAS_NATAL } from "../data/christmasList";
 import { Link } from "react-router-dom";
-import { useState } from "react";
 
 export default function ChristmasPresentsDetails() {
     //preciso de fazer uma chamada à Api para buscar o curso específico, e para isso preciso do parametro da rota

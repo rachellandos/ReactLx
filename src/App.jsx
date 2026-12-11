@@ -26,6 +26,7 @@ import Holidays from './pages/Holidays';
 import Signup from './pages/auth/Signup';
 import { AuthProvider } from './contexts/AuthContext';
 import LoginPage from './pages/auth/Login';
+import ProtectedRoute from './components/layouts/ProtectedRoute';
 
 const routes = createBrowserRouter([
   {
@@ -33,13 +34,19 @@ const routes = createBrowserRouter([
     errorElement: <ErrorPage />,
     children: [
       { path: "/", element: <Homepage /> },
-      { path: "/content", element: <ContentPage /> },
-      { path: "/courses", element: <CourseList /> },
+      {
+        element: <ProtectedRoute allowedRoles={["student"]} />,
+        children: [{ path: "/content", element: <ContentPage /> }],
+      },
+      {
+        element: <ProtectedRoute />,
+        children: [{ path: "/courses", element: <CourseList /> }],
+      },
       { path: "/course-details/:name", element: <CourseDetails /> },
       { path: "/card-box", element: <CardBox /> },
       { path: "/delete", element: <Delete /> },
       { path: "/discount", element: <Discount /> },
-      // { path: "/login", element: <Login /> },
+      { path: "/login", element: <Login /> },
       { path: "/first-component", element: <FirstComponent /> },
       { path: "/course-goal", element: <CourseGoal {...cGoalsData} /> },
       { path: "/prendas-de-natal", element: <ChristmasPresents /> },
@@ -50,7 +57,8 @@ const routes = createBrowserRouter([
       { path: "/rick-and-morty", element: <RickAndMorty /> },
       { path: "/holidays", element: <Holidays /> },
       { path: "/registo", element: <Signup /> },
-      { path: "/login", element: <LoginPage /> }
+      { path: "/loginPage", element: <LoginPage /> },
+      { path: "/nao-autorizado", element: <LoginPage /> },
     ]
   }
 ]);

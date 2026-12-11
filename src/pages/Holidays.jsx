@@ -1,7 +1,7 @@
 import Places from '../components/places/Places'
 import { useState, useEffect } from 'react';
 import { updatePlaces } from '../https';
-import PlacesForm from './PlacesForm';
+// import PlacesForm from './PlacesForm';
 
 
 
@@ -69,7 +69,7 @@ export default function Holidays() {
 
     return (<div>
         <h6>Vamos de férias</h6>
-        <PlacesForm onPlaceAdded={(place) => setAvailablePlaces((prev) => [...prev, place])} />
+        {/* <PlacesForm onPlaceAdded={(place) => setAvailablePlaces((prev) => [...prev, place])} /> */}
         <Places places={userPlaces} title="Lugares Escolhidos" fallbackText="Ainda não existem lugares escolhidos pelo user on" onSelectPlace={removePlace}/>
         <Places places={availablePlaces} title='Lugares Disponíveis para visitar' fallbackText='Não existem lugares disponíveis' onSelectPlace={updateVisualUserPlaces} />
 

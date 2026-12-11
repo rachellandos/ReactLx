@@ -7,7 +7,7 @@ export default function FrontOffice() {
     return <>
         <nav className="nav">
             <Link className="nav-link" to={"/"}>Homepage</Link>
-            <Link className="nav-link" to="/login">Login</Link> <br />
+            {/* <Link className="nav-link" to="/login">Login</Link> <br /> */}
             <button className="nav-link" data-bs-toggle="menu" href="#" role="button" aria-expanded="false">Menu</button>
             <div className="menu">
                 <Link to="/card-box">CardBox</Link> <br />
@@ -23,7 +23,7 @@ export default function FrontOffice() {
                 <Link to="/prendas-de-natal">Prendas de Natal</Link><br />
                 
             </div>
-            <Link className="nav-link" to="/login">Login</Link>
+            <Link className="nav-link" to="/loginPage">Login</Link>
         </nav>
         <Outlet />
         <p>Rodapé</p>

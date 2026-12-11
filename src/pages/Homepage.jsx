@@ -1,9 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
 
 export default function Homepage() {
     const location = useLocation();
     const message = location.state?.message;
-
+    const { logout, user } = useAuth();
 
     return (
         <div>
@@ -23,13 +24,28 @@ export default function Homepage() {
                 <Link to="/first-component" className="btn-outline theme-accent">1º componente</Link>
                 <Link to="/main-goal" className="btn-outline theme-accent">Main Goal</Link>
                 <Link to="/shopping-list" className="btn-outline theme-accent">Lista Compras</Link>
-                <Link to="/content" className="btn-outline theme-accent">Conteúdo</Link>
+
                 <Link to="/courses" className="btn-outline theme-accent">Cursos</Link>
                 <Link to="/prendas-de-natal" className="btn-outline theme-accent">Prendas de Natal</Link>
                 <Link to="/rick-and-morty" className="btn-outline theme-accent">Rick and Morty API</Link>
                 <Link to="/holidays" className="btn-outline theme-accent">Holidays</Link>
                 <Link to="/registo" className="btn-outline theme-accent">Registo</Link>
+                {!user ? (
+                    <div>
+                        <Link className="btn-outline theme-accent" to="/loginPage">Login</Link> <br />
+                    </div>
+                ) : (
+                    <div className="d-flex flex-wrap gap-3">
+                        <button className="btn-outline theme-accent" onClick={logout}>Logout</button>
+                        {user.role == 'student' &&
+                            <div>
+                                <Link className="btn-outline theme-accent" to="/content">Conteúdo</Link> <br />
+                            </div>
+                        }
+
+                    </div>
+                )}
             </div>
-        </div>
+        </div >
     );
 }
