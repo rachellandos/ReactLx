@@ -1,9 +1,13 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export default function Homepage() {
-    return (
-        <div className="container py-4">
+    const location = useLocation();
+    const message = location.state?.message;
 
+
+    return (
+        <div>
+            {message && <div>{message}</div>}
             <h3 className="fw-bold mb-4">
                 As minhas funcionalidades
             </h3>
@@ -22,7 +26,9 @@ export default function Homepage() {
                 <Link to="/content" className="btn-outline theme-accent">Conteúdo</Link>
                 <Link to="/courses" className="btn-outline theme-accent">Cursos</Link>
                 <Link to="/prendas-de-natal" className="btn-outline theme-accent">Prendas de Natal</Link>
-
+                <Link to="/rick-and-morty" className="btn-outline theme-accent">Rick and Morty API</Link>
+                <Link to="/holidays" className="btn-outline theme-accent">Holidays</Link>
+                <Link to="/registo" className="btn-outline theme-accent">Registo</Link>
             </div>
         </div>
     );

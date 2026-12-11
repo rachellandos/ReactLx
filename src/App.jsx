@@ -1,14 +1,10 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-import { useState } from "react";
-import heroImg from "./assets/hero.png";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
 import "./App.css";
 
 import MainGoal from "./components/MainGoal";
 import Card from "./components/Card";
-import { goals, userData, cGoalsData } from "./data/ourData";
+import { cGoalsData } from "./data/ourData";
 import CourseGoal from "./components/CourseGoal";
 import FirstComponent from "./components/FirstComponent";
 import Login from "./components/auth/Login";
@@ -25,6 +21,11 @@ import CourseDetails from './pages/CourseDetails';
 import ChristmasPresents from './pages/ChristmasPresents';
 import ChristmasPresentsDetails from './pages/ChristmasPresentsDetails';
 import ShoppingList from './components/ShoppingList'
+import RickAndMorty from './pages/RickAndMortyAPI';
+import Holidays from './pages/Holidays';
+import Signup from './pages/auth/Signup';
+import { AuthProvider } from './contexts/AuthContext';
+import LoginPage from './pages/auth/Login';
 
 const routes = createBrowserRouter([
   {
@@ -38,7 +39,7 @@ const routes = createBrowserRouter([
       { path: "/card-box", element: <CardBox /> },
       { path: "/delete", element: <Delete /> },
       { path: "/discount", element: <Discount /> },
-      { path: "/login", element: <Login /> },
+      // { path: "/login", element: <Login /> },
       { path: "/first-component", element: <FirstComponent /> },
       { path: "/course-goal", element: <CourseGoal {...cGoalsData} /> },
       { path: "/prendas-de-natal", element: <ChristmasPresents /> },
@@ -46,55 +47,20 @@ const routes = createBrowserRouter([
       { path: "/card", element: <Card /> },
       { path: "/main-goal", element: <MainGoal {...cGoalsData} /> },
       { path: "/shopping-list", element: <ShoppingList /> },
-
+      { path: "/rick-and-morty", element: <RickAndMorty /> },
+      { path: "/holidays", element: <Holidays /> },
+      { path: "/registo", element: <Signup /> },
+      { path: "/login", element: <LoginPage /> }
     ]
   }
 ]);
 
 function App() {
-  const [count, setCount] = useState(0);
-
-  return <RouterProvider router={routes} />;
-  // return (
-  //   <>
-
-  //     <MainGoal goal={goals[0]} />
-  //     <MainGoal goal={goals[1]} />
-  //     <MainGoal goal={goals[2]} />
-
-  //     <section id="center">
-  //       <div className="hero">
-  //         <img src={heroImg} className="base" width="170" height="179" alt="" />
-  //         <img src={reactLogo} className="framework" alt="React logo" />
-  //         <img src={viteLogo} className="vite" alt="Vite logo" />
-  //       </div>
-  //       <div>
-  //         <h1>Vamos começar React em SD</h1>
-  //         <p>
-  //           Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-  //         </p>
-  //       </div>
-  //       <button
-  //         type="button"
-  //         className="counter"
-  //         onClick={() => setCount((prev) => prev + 1)}
-  //       >
-  //         Count is {count}
-  //       </button>
-  //     </section>
-
-  //     <div className="ticks"></div>
-
-  //     <section id="next-steps">
-  //       <Card {...userData} age={40} />
-  //       <Card firstName="Bruno" title="Coordenador" />
-  //       <Card firstName="António" title="Formador" />
-  //     </section>
-
-  //     <div className="ticks"></div>
-  //     <section id="spacer"></section>
-  //   </>
-  // );
+  return (
+    <AuthProvider>
+      <RouterProvider router={routes} />
+    </AuthProvider>
+  );
 }
 
 export default App;

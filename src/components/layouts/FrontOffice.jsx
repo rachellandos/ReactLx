@@ -20,8 +20,10 @@ export default function FrontOffice() {
                 <Link to={"/shopping-list"}>Lista Compras</Link><br />
                 <Link to="/content">Conteúdo</Link> <br />
                 <Link to="/courses">Cursos</Link> <br />
-                <Link to="/prendas-de-natal">Prendas de Natal</Link>
+                <Link to="/prendas-de-natal">Prendas de Natal</Link><br />
+                
             </div>
+            <Link className="nav-link" to="/login">Login</Link>
         </nav>
         <Outlet />
         <p>Rodapé</p>

@@ -97,6 +97,6 @@ fieldset {
     gap: 1rem;
 }
 
-.active-btn {
+.form-actions.active-btn {
     background-color: green;
 }

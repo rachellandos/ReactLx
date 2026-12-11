@@ -27,9 +27,8 @@ export default function Login() {
                     <input id="password" type="password" name="password" />
                 </div>
             </div>
-
             <p className="form-actions">
-                <ButtonComponent functionForClick={() => handleClick('Leo')}> Login </ButtonComponent>
+                <ButtonComponent isActive={myName == 'Rachel'} functionForClick={() => hello('Rachel')}>Login</ButtonComponent>
             </p>
         </form>
     );
